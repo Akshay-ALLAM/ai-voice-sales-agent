@@ -1,0 +1,3 @@
+customer_name,phone,email,rating,comment,consent,company_name,product_description,offer,status
+Demo Customer,YOUR_TEST_PHONE,demo@example.com,5,Interested in learning more,yes,Example Software,Workflow automation platform,Book a product demo,
+Sample Contact,YOUR_TEST_PHONE_2,sample@example.com,3,Needs a better onboarding experience,no,Example Services,Customer support service,Follow up later,
