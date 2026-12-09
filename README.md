@@ -28,17 +28,74 @@ This workflow turns a feedback record into a controlled voice follow-up:
       -> Mark call started, call failed, or not called
       -> Continue processing the next record
 
-## Who This Helps
+## Problem
 
-The pattern is universal for sales, customer success, feedback recovery, qualification, and follow-up operations across SaaS, real estate, healthcare, education, hospitality, e-commerce, financial services, agencies, and consulting teams.
+Teams often receive more feedback and inbound interest than a sales or customer-success team can follow up with consistently. Manual review is slow, consent checks are easy to miss, and unprocessed records can remain invisible in a spreadsheet or CRM.
+
+## Solution
+
+This automation creates a controlled voice follow-up layer:
+
+1. Read new feedback or lead records from a CRM or spreadsheet.
+2. Ignore records that already have a processing status.
+3. Check the rating and explicit calling consent.
+4. Start an AI voice call only for eligible contacts.
+5. Update the source record with a clear outcome.
+
+## Use Case
+
+The pattern is universal for sales, customer success, feedback recovery, qualification, and follow-up operations.
+
+| Business | Example use |
+| --- | --- |
+| SaaS and software | Follow up with satisfied users about upgrades or demos |
+| Real estate | Qualify new enquiries and schedule a sales conversation |
+| Healthcare and clinics | Contact opted-in patients for service follow-up |
+| Education | Follow up with student or parent enquiries |
+| Hospitality | Recover service feedback and invite repeat visits |
+| E-commerce and retail | Contact high-value customers after delivery or support interactions |
+| Financial services | Route consented leads to a qualified advisor |
+| Agencies and consultants | Automate first-touch qualification for inbound prospects |
 
 If a business has structured feedback, lead, or customer-success records and a compliant calling process, this workflow can be adapted to it.
+
+## Workflow Export
+
+Full public-safe n8n export:
+
+- [workflow.json](workflow/workflow.json)
+
+The export preserves the routing logic while replacing Retell keys, CRM credentials, phone numbers, spreadsheet IDs, tab IDs, and n8n identifiers with `YOUR_...` placeholders.
 
 ## Workflow Overview
 
 ![n8n workflow overview](screenshots/n8n-workflow-overview.png)
 
 The workflow runs on a schedule, reads new rows, filters out completed records, checks rating and consent, then branches into an outbound call or a safe no-call status update.
+
+```text
+Schedule trigger
+      |
+Read CRM or spreadsheet feedback
+      |
+Filter new rows with no status
+      |
+Check rating threshold and consent
+      |---------------------------|
+Eligible                    Not eligible
+      |                           |
+Retell AI call          Mark not called
+      |
+Mark call started or failed
+```
+
+## Evidence
+
+### Static Workflow Canvas
+
+![n8n workflow canvas](screenshots/n8n-workflow-overview.png)
+
+The screenshot shows the schedule trigger, source read, new-row filter, consent gate, Retell HTTP request, and status update branches.
 
 ## Business Rules
 
@@ -66,6 +123,22 @@ Google Sheets is only the current demo data source. The same contract can be map
 | `call failed` | The request returned no call ID or failed |
 | `needs product improvement` | Rating was below the calling threshold |
 | `no consent - not called` | Consent was not present or did not match |
+
+## Workflow Logic
+
+| Step | Node | Purpose |
+| --- | --- | --- |
+| 1 | Schedule Trigger | Runs the workflow at a defined interval |
+| 2 | Read Feedback rows | Reads the source CRM or spreadsheet records |
+| 3 | Only new rows | Prevents already processed records from running again |
+| 4 | Rating and consent check | Applies the safety and qualification rule |
+| 5 | Retell - Start Call | Sends the approved contact to the voice agent |
+| 6 | Mark call started | Stores a successful call request status |
+| 7 | Mark not called | Records why a contact was not called |
+
+## Important Design Decision
+
+The workflow does not call every record automatically. It requires both a rating threshold and explicit consent before making the outbound request. This keeps the automation useful for prioritization and follow-up while reducing the risk of unwanted calls. A human or compliance owner should still review the production policy, opt-out process, and regional calling requirements.
 
 ## Setup
 
