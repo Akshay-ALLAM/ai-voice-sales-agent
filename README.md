@@ -11,6 +11,8 @@ An n8n automation that monitors new customer feedback, checks consent and qualif
 - [Security notes](docs/SECURITY.md) - public-sharing and credential checklist
 - [Demo video](demo/ai-voice-sales-agent-demo.mp4) - full workflow demonstration
 - [Demo GIF](demo/ai-voice-sales-agent-demo.gif) - quick repository preview
+- [Walkthrough video, English](demo/ai-voice-sales-agent-walkthrough-en.mp4) - narrated with an AI voice
+- [Walkthrough video, French](demo/ai-voice-sales-agent-walkthrough-fr.mp4) - narrated with an AI voice (Voix IA)
 - [Workflow screenshot](screenshots/n8n-workflow-overview.png) - visual canvas overview
 - [Sample feedback data](sample-data/feedback-example.csv) - fabricated test input
 
